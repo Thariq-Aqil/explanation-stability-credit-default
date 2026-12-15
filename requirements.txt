@@ -1,0 +1,16 @@
+# Dipakai oleh notebook stabilitas_penjelasan_kelompok4_*.ipynb
+# Python 3.10 atau lebih baru. Versi tepat yang dipakai untuk hasil di paper belum dicatat;
+# batas bawah di bawah ini adalah versi minimum yang diperlukan oleh fitur yang dipakai kode.
+numpy
+pandas
+scipy
+scikit-learn>=1.2
+shap
+interpret
+xgboost
+imbalanced-learn
+matplotlib
+tqdm
+xlrd
+openpyxl
+jupyter
