@@ -26,6 +26,7 @@ EBM terms) with **post-hoc explanations** (SHAP, permutation importance) across 
 | `stabilitas_penjelasan_kelompok4_none.ipynb` | Main scenario: no imbalance handling |
 | `stabilitas_penjelasan_kelompok4_class_weight.ipynb` | Sensitivity: class weighting (one split) |
 | `stabilitas_penjelasan_kelompok4_smote.ipynb` | Sensitivity: SMOTE inside folds/bootstrap samples (one split) |
+| `reports/` | Selected result tables and figures for all three scenarios; see [`reports/README.md`](reports/README.md) for their provenance and limitations |
 | `hasil_run.pdf` | Summary of the full run of all three scenarios |
 
 Each notebook is self-contained. The three are identical except for the value of `IMBALANCE`.
@@ -37,7 +38,7 @@ Each notebook is self-contained. The three are identical except for the value of
 3. Open one of the notebooks. In the configuration cell:
    - `QUICK = True` for a fast check (subsample, a few minutes); this is **not** a final result;
    - `QUICK = False` for the full run (`B_BOOT = 30`), which takes a long time.
-4. Choose *Run all*. Results are written to `reports/<scenario>/` (CSV, PNG). The stability table is saved per model, so an interrupted run can be resumed.
+4. Choose *Run all*. Results are written to `reports/<scenario>/` (CSV, PNG). The stability table is saved per model, so an interrupted run can be resumed. The selected files already committed under `reports/` were recovered from notebook outputs; see [`reports/README.md`](reports/README.md) before treating them as raw run artifacts.
 
 From a terminal, settings can also be passed as environment variables: `IMBALANCE` (`none`, `class_weight`, `smote`), `QUICK`, `DATA_PATH`, `OUT_DIR`, `B_BOOT`.
 
@@ -52,7 +53,7 @@ The seed is fixed at `42`. Results may differ slightly with different library ve
 - Stability is higher when the 23 variables are grouped into five feature groups (13 of 13 combinations); this is an association, not a cause.
 - The `class_weight` and `SMOTE` scenarios were run on one split only.
 
-Full tables are in `hasil_run.pdf` and in the `reports/` folder after the notebooks are run.
+The summary is in `hasil_run.pdf`. The committed `reports/` folder contains selected tables and figures; running a notebook produces the complete set of output files.
 
 ## Data source
 
