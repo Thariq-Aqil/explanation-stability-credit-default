@@ -1,0 +1,8 @@
+model,A,B,median(A-B) Spearman,p_Wilcoxon
+lr,coef,shap,0.0287,0.0
+lr,coef,pfi,0.1413,0.0
+lr,shap,pfi,0.1107,0.0
+rf,shap,pfi,0.2964,0.0
+xgb,shap,pfi,0.2945,0.0
+xgb1,additive,pfi,0.3211,0.0
+ebm,terms,pfi,0.1423,0.0
