@@ -1,6 +1,6 @@
-# Dipakai oleh notebook stabilitas_penjelasan_kelompok4_*.ipynb
-# Python 3.10 atau lebih baru. Versi tepat yang dipakai untuk hasil di paper belum dicatat;
-# batas bawah di bawah ini adalah versi minimum yang diperlukan oleh fitur yang dipakai kode.
+# Used by the notebooks stabilitas_penjelasan_kelompok4_*.ipynb
+# Python 3.10 or newer. The exact library versions used for the results in the paper were not
+# recorded; the lower bound below is the minimum required by the features the code uses.
 numpy
 pandas
 scipy
