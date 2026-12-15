@@ -2,69 +2,68 @@
 
 **Stability of Intrinsic and Post-Hoc Explanations in Credit Card Default Prediction Under Bootstrap Retraining**
 
-Kode, data, dan keluaran untuk paper Kelompok 4, mata kuliah Supervised Machine Learning,
-Institut Teknologi Sepuluh Nopember (ITS). Naskah paper dikumpulkan terpisah dan tidak ada di repository ini.
+Code, data, and outputs for the Group 4 paper, Supervised Machine Learning course,
+Institut Teknologi Sepuluh Nopember (ITS). The manuscript is submitted separately and is not part of this repository.
 
-## Ringkasan
+## Overview
 
-Model gagal bayar kartu kredit biasanya dinilai dari akurasi, padahal analis kredit juga membutuhkan
-penjelasan yang tetap konsisten ketika model dilatih ulang pada data yang sedikit berbeda. Studi ini
-membandingkan **kestabilan penjelasan intrinsik** (koefisien regresi logistik, efek aditif XGBoost
-berkedalaman satu, suku EBM) dengan **penjelasan post-hoc** (SHAP, permutation importance) pada tujuh model.
+Credit card default models are usually judged by accuracy, yet a credit analyst also needs the explanation of a
+prediction to stay consistent when the model is retrained on slightly different data. This study compares the
+**stability of intrinsic explanations** (logistic regression coefficients, additive effects of a depth-one XGBoost,
+EBM terms) with **post-hoc explanations** (SHAP, permutation importance) across seven models.
 
-- Data: UCI *Default of Credit Card Clients* (30.000 baris; 29.965 setelah pembersihan; 23 prediktor; 22,12% gagal bayar).
-- Model: Logistic Regression (L2), Logistic Regression L1, Random Forest, XGBoost, XGB-1 (boosting aditif kedalaman satu), Explainable Boosting Machine (tanpa interaksi), MLP.
-- Protokol bebas kebocoran: pembersihan deterministik, split 80/20 stratified dengan test terkunci, seluruh preprocessing di dalam Pipeline, test dipakai satu kali.
-- Kestabilan: retraining bootstrap (B = 30), diukur dengan Kendall's W, korelasi Spearman berpasangan, overlap top-k (Jaccard), dan kosinus atribusi lokal.
-- Penjelasan dibaca sebagai **asosiasi dalam model, bukan sebab-akibat**.
+- Data: UCI *Default of Credit Card Clients* (30,000 rows; 29,965 after cleaning; 23 predictors; 22.12% default rate).
+- Models: Logistic Regression (L2), L1-regularized Logistic Regression, Random Forest, XGBoost, XGB-1 (depth-one additive boosting), Explainable Boosting Machine (no interactions), MLP.
+- Leakage-free protocol: deterministic cleaning, stratified 80/20 split with a locked test set, all preprocessing inside the Pipeline, test set used once.
+- Stability: bootstrap retraining (B = 30), measured with Kendall's W, pairwise Spearman correlation, top-k overlap (Jaccard), and cosine similarity of local attributions.
+- Explanations are read as **associations within the model, not causal effects**.
 
-## Isi repository
+## Repository contents
 
-| File | Keterangan |
+| File | Description |
 |---|---|
-| `default of credit card clients.xls` | Data mentah UCI (30.000 baris, header di baris kedua) |
-| `stabilitas_penjelasan_kelompok4_none.ipynb` | Skenario utama: tanpa penanganan imbalance |
-| `stabilitas_penjelasan_kelompok4_class_weight.ipynb` | Sensitivitas: class weight (satu split) |
-| `stabilitas_penjelasan_kelompok4_smote.ipynb` | Sensitivitas: SMOTE di dalam fold/bootstrap (satu split) |
-| `hasil_run.pdf` | Ringkasan hasil run penuh ketiga skenario |
+| `default of credit card clients.xls` | Raw UCI data (30,000 rows, header on the second row) |
+| `stabilitas_penjelasan_kelompok4_none.ipynb` | Main scenario: no imbalance handling |
+| `stabilitas_penjelasan_kelompok4_class_weight.ipynb` | Sensitivity: class weighting (one split) |
+| `stabilitas_penjelasan_kelompok4_smote.ipynb` | Sensitivity: SMOTE inside folds/bootstrap samples (one split) |
+| `hasil_run.pdf` | Summary of the full run of all three scenarios |
 
-Setiap notebook mandiri. Ketiganya identik kecuali nilai `IMBALANCE`.
+Each notebook is self-contained. The three are identical except for the value of `IMBALANCE`.
 
-## Cara menjalankan
+## How to run
 
-1. Pasang Python 3.10 atau lebih baru, lalu pasang pustaka dengan perintah `pip install -r requirements.txt`. Sel pertama notebook juga memasang `interpret`, `shap`, `xgboost`, `imbalanced-learn`, `xlrd`, dan `openpyxl` bila belum ada.
-2. Taruh `default of credit card clients.xls` di folder yang sama dengan notebook (di Google Colab: unggah lewat panel *Files*).
-3. Buka salah satu notebook. Di sel konfigurasi:
-   - `QUICK = True` untuk uji cepat (subsampel, beberapa menit), **bukan** hasil final;
-   - `QUICK = False` untuk run penuh (`B_BOOT = 30`), memakan waktu lama.
-4. Pilih *Run all*. Hasil ditulis ke `reports/<skenario>/` (CSV, PNG). Tabel stabilitas disimpan per model, sehingga run yang terputus bisa dilanjutkan.
+1. Install Python 3.10 or newer, then install the libraries with `pip install -r requirements.txt`. The first notebook cell also installs `interpret`, `shap`, `xgboost`, `imbalanced-learn`, `xlrd`, and `openpyxl` if they are missing.
+2. Put `default of credit card clients.xls` in the same folder as the notebook (in Google Colab: upload it through the *Files* panel).
+3. Open one of the notebooks. In the configuration cell:
+   - `QUICK = True` for a fast check (subsample, a few minutes); this is **not** a final result;
+   - `QUICK = False` for the full run (`B_BOOT = 30`), which takes a long time.
+4. Choose *Run all*. Results are written to `reports/<scenario>/` (CSV, PNG). The stability table is saved per model, so an interrupted run can be resumed.
 
-Dari terminal, pengaturan juga bisa lewat variabel lingkungan: `IMBALANCE` (`none`, `class_weight`, `smote`),
-`QUICK`, `DATA_PATH`, `OUT_DIR`, `B_BOOT`.
+From a terminal, settings can also be passed as environment variables: `IMBALANCE` (`none`, `class_weight`, `smote`), `QUICK`, `DATA_PATH`, `OUT_DIR`, `B_BOOT`.
 
-Seed tetap `42`. Hasil bisa berbeda tipis bila versi pustaka berbeda.
+The seed is fixed at `42`. Results may differ slightly with different library versions.
 
-## Hasil utama (skenario `none`, seed 42)
+## Main results (scenario `none`, seed 42)
 
-- ROC-AUC uji berkisar 0,758 sampai 0,776 (tertinggi XGBoost 0,776; XGB-1 dan EBM 0,770).
-- Penjelasan paling stabil (Kendall's W): SHAP pada Random Forest 0,906; EBM (intrinsik) 0,838; SHAP pada XGBoost 0,816; koefisien LR 0,775; XGB-1 0,768.
-- Permutation importance paling tidak stabil: W 0,457 sampai 0,696.
-- Variabel `PAY_0` berada di peringkat satu pada semua kombinasi model dan metode.
-- Kestabilan lebih tinggi bila 23 variabel dikelompokkan menjadi lima grup fitur (13 dari 13 kombinasi); ini asosiasi, bukan sebab.
-- Skenario `class_weight` dan `SMOTE` hanya dijalankan pada satu split.
+- Test ROC-AUC ranges from 0.758 to 0.776 (highest: XGBoost 0.776; XGB-1 and EBM 0.770).
+- Most stable explanations (Kendall's W): SHAP on Random Forest 0.906; EBM (intrinsic) 0.838; SHAP on XGBoost 0.816; LR coefficients 0.775; XGB-1 0.768.
+- Permutation importance is the least stable: W from 0.457 to 0.696.
+- The variable `PAY_0` ranks first in every model and method combination.
+- Stability is higher when the 23 variables are grouped into five feature groups (13 of 13 combinations); this is an association, not a cause.
+- The `class_weight` and `SMOTE` scenarios were run on one split only.
 
-Tabel lengkap ada di `hasil_run.pdf` dan di folder `reports/` setelah notebook dijalankan.
+Full tables are in `hasil_run.pdf` and in the `reports/` folder after the notebooks are run.
 
-## Sumber data
+## Data source
 
 I.-C. Yeh and C.-H. Lien, "The comparisons of data mining techniques for the predictive accuracy of
 probability of default of credit card clients," *Expert Systems with Applications*, vol. 36, no. 2,
 pp. 2473-2480, 2009. Dataset: UCI Machine Learning Repository, *Default of Credit Card Clients*
-(lihat halaman UCI untuk ketentuan penggunaan).
+(see the UCI page for terms of use).
 
-## Anggota
+## Authors
 
-Kelompok 4, Supervised Machine Learning, ITS:
+Group 4, Supervised Machine Learning, ITS:
 
 1. Muhammad Razan Thariq Aqil
 2. Agata Corinna Aulia Widyawati
