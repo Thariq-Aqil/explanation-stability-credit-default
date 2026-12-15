@@ -32,15 +32,12 @@ Setiap notebook mandiri. Ketiganya identik kecuali nilai `IMBALANCE`.
 
 ## Cara menjalankan
 
-1. Pasang Python 3.10 atau lebih baru dan pustaka di `requirements.txt`: pip install -r requirements.txt
-2. (Sel pertama notebook juga memasang `interpret`, `shap`, `xgboost`, `imbalanced-learn`, `xlrd`, `openpyxl` bila belum ada.)
-2. Taruh `default of credit card clients.xls` di folder yang sama dengan notebook
-(di Google Colab: unggah lewat panel *Files*).
+1. Pasang Python 3.10 atau lebih baru, lalu pasang pustaka dengan perintah `pip install -r requirements.txt`. Sel pertama notebook juga memasang `interpret`, `shap`, `xgboost`, `imbalanced-learn`, `xlrd`, dan `openpyxl` bila belum ada.
+2. Taruh `default of credit card clients.xls` di folder yang sama dengan notebook (di Google Colab: unggah lewat panel *Files*).
 3. Buka salah satu notebook. Di sel konfigurasi:
-- `QUICK = True` untuk uji cepat (subsampel, beberapa menit), **bukan** hasil final;
-- `QUICK = False` untuk run penuh (`B_BOOT = 30`), memakan waktu lama.
-4. Pilih *Run all*. Hasil ditulis ke `reports/<skenario>/` (CSV, PNG). Tabel stabilitas disimpan per model,
-sehingga run yang terputus bisa dilanjutkan.
+   - `QUICK = True` untuk uji cepat (subsampel, beberapa menit), **bukan** hasil final;
+   - `QUICK = False` untuk run penuh (`B_BOOT = 30`), memakan waktu lama.
+4. Pilih *Run all*. Hasil ditulis ke `reports/<skenario>/` (CSV, PNG). Tabel stabilitas disimpan per model, sehingga run yang terputus bisa dilanjutkan.
 
 Dari terminal, pengaturan juga bisa lewat variabel lingkungan: `IMBALANCE` (`none`, `class_weight`, `smote`),
 `QUICK`, `DATA_PATH`, `OUT_DIR`, `B_BOOT`.
@@ -68,9 +65,10 @@ pp. 2473-2480, 2009. Dataset: UCI Machine Learning Repository, *Default of Credi
 ## Anggota
 
 Kelompok 4, Supervised Machine Learning, ITS:
-*1. Muhammad Razan Thariq Aqil*
-*2. Agata Corinna Aulia Widyawati*
-*3. Muhammad Kafanal Kafi*
-*4. Bassa Baskara Desno Gabrihi*
-*5. Naomy Athaya Jovany*
-*6. Shafira Fajriyatul Hasanah*
+
+1. Muhammad Razan Thariq Aqil
+2. Agata Corinna Aulia Widyawati
+3. Muhammad Kafanal Kafi
+4. Bassa Baskara Desno Gabrihi
+5. Naomy Athaya Jovany
+6. Shafira Fajriyatul Hasanah
