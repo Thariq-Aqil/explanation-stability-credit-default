@@ -1,0 +1,3 @@
+model,selisih_maks_20_numerik,selisih_maks_3_kategori,selisih_maks_dipusatkan
+xgb1,1.22e-08,1.72e-08,1.76e-08
+lr,1.79e-07,4.06e-01,1.82e-07

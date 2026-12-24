@@ -3,6 +3,17 @@
 Selected result tables and figures for the three imbalance scenarios (`none`, `class_weight`, `smote`).
 The scenario folders mirror the notebook output structure.
 
+## Relation to the paper
+
+The paper uses this folder for test performance on the primary split (`test_metrics.csv`, `test_pairwise_vs_lr.csv`)
+and for the class weighting and SMOTE scenarios. Its main stability results come from [`../analysis/`](../analysis/README.md).
+
+The W values in `stability_table.csv` differ slightly from those in the paper because the settings differ:
+
+- Local attributions here use 500 reference observations and are not centered. The paper uses 1,500 observations and centers each attribution on its average.
+- Permutation importance here uses 2 repeats on 1,500 observations. The paper also reports 10 repeats on all 3,596 observations, which gives clearly higher W.
+- `W_grup` (five feature groups) has no random baseline here. The comparison with random groups is in `../analysis/tabel/kelompok_acak.csv`.
+
 ## Provenance and limitations
 
 These committed files were recovered from the output cells of the executed notebooks, rather than copied from the original full-run output directory. CSV values reflect the precision displayed in the notebooks and may be rounded. Treat them as a convenient record of the displayed results, not as the original raw export files. The notebooks used seed 42 and report B = 30 bootstrap retrainings for these outputs.

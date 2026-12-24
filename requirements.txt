@@ -1,11 +1,11 @@
-# Used by the notebooks stabilitas_penjelasan_kelompok4_*.ipynb
-# Python 3.10 or newer. The exact library versions used for the results in the paper were not
-# recorded; the lower bound below is the minimum required by the features the code uses.
+# Used by the notebooks stabilitas_penjelasan_kelompok4_*.ipynb and the scripts in analysis/
+# Python 3.10 or newer. The library versions of the notebook runs were not recorded; those of the
+# scripts are listed in analysis/README.md. The lower bound below is the minimum the code needs.
 numpy
 pandas
 scipy
 scikit-learn>=1.2
-shap
+shap>=0.45
 interpret
 xgboost
 imbalanced-learn

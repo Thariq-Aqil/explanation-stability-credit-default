@@ -1,0 +1,7 @@
+model,maks_simpangan_aditivitas,PAY_0_peringkat_1_global,PAY_0_alasan_pertama,n_nasabah,rho_jarak_identik,identik_jarak_sepertiga_bawah,identik_jarak_sepertiga_atas
+rf,0.0,1.0,0.435873,359,0.490618,0.17759,0.396093
+ebm,0.0,1.0,0.549854,305,0.536352,0.091018,0.245916
+xgb,4e-06,1.0,0.47359,347,0.62057,0.151863,0.358879
+lr,0.0,1.0,0.817832,400,0.365943,0.1655,0.37803
+xgb1,6e-06,1.0,0.851247,339,0.462732,0.132275,0.339654
+lr_l1,0.0,1.0,0.818182,401,0.364941,0.157356,0.372288
