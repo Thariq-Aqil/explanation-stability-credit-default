@@ -26,7 +26,7 @@ on the same retrained models.
 |---|---|
 | `default of credit card clients.xls` | Raw UCI data (30,000 rows, header on the second row) |
 | `analysis/` | Scripts, tables, and the figure for the stability of global and individual explanations; see [`analysis/README.md`](analysis/README.md) for the source of each number in the paper |
-| `stabilitas_penjelasan_kelompok4_none.ipynb` | Main scenario: tuning, test performance, first stability analysis, no imbalance handling |
+| `stabilitas_penjelasan_kelompok4_none.ipynb` | Main scenario: tuning, test performance (its output also shows the ROC-AUC confidence intervals of Table V), first stability analysis, no imbalance handling |
 | `stabilitas_penjelasan_kelompok4_class_weight.ipynb` | Sensitivity: class weighting (one split) |
 | `stabilitas_penjelasan_kelompok4_smote.ipynb` | Sensitivity: SMOTE inside folds/bootstrap samples (one split) |
 | `reports/` | Selected result tables and figures of the three notebooks; see [`reports/README.md`](reports/README.md) for their provenance and limitations |
@@ -74,7 +74,7 @@ reasons" compares the four attributions that raise the risk most, for customers 
 | Logistic Regression | 0.745 | 0.767 | 24.1% | 20.3% | 25.8% |
 | Logistic Regression (L1) | 0.740 | 0.761 | 24.2% | 20.6% | 26.0% |
 
-- Test ROC-AUC ranges from 0.758 (logistic regression) to 0.776 (XGBoost) on the primary split.
+- Test ROC-AUC ranges from 0.757 (logistic regression) to 0.776 (XGBoost) on the primary split.
 - A high Kendall's W can hide changes in the leading predictors. Global W is 0.74 to 0.92, but the four leading predictors are identical in only 7% to 30% of model pairs.
 - Only 18% to 31% of the customers flagged by both models receive the same four reasons.
 - With the same measures, individual explanations are not consistently less stable than global explanations. W is clearly higher at the global level only for Random Forest, EBM, and XGBoost.
