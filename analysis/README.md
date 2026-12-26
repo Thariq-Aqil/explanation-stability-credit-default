@@ -20,13 +20,19 @@ python analysis/analisis_tambahan.py                    # supporting numbers
 python analysis/cek_ebm.py                              # EBM with the default number of outer bags
 python analysis/cek_atribusi.py                         # additive attributions versus SHAP
 python analysis/performa_split_lain.py 43 44 45 46      # test performance on the other splits
+python analysis/contoh_nasabah.py                       # two example customers, number of different reason sets
+python analysis/tanpa_sex_marriage.py 42                # retraining without SEX and MARRIAGE, primary split
+B=10 python analysis/tanpa_sex_marriage.py 43 44 45 46  # the same for the four other splits
+python analysis/tanpa_sex_marriage.py ringkas           # tables for the comparison
 ```
 
 `B=10 python ...` is Linux and macOS syntax. In Windows PowerShell use `$env:B=10; python ...`.
 
 The two `stabilitas_alasan.py` commands took about 80 minutes in total on two CPU cores. Each retraining is saved
 to `analysis/hasil/`, so an interrupted run continues where it stopped. That folder is about 60 MB and is not
-committed. `performa_split_lain.py` repeats the tuning for every split and is slow as well.
+committed. `performa_split_lain.py` repeats the tuning for every split and is slow as well. `tanpa_sex_marriage.py`
+took about 45 minutes for all splits. It saves each retraining to `analysis/hasil_tanpa/`, which is not committed
+either, and its tables also need the output of `stabilitas_alasan.py`.
 
 ## Scripts
 
@@ -39,17 +45,21 @@ committed. `performa_split_lain.py` repeats the tuning for every split and is sl
 | `cek_ebm.py` | Repeats eight EBM retrainings with the library default for `outer_bags` |
 | `cek_atribusi.py` | Compares additive attributions with SHAP values for XGB-1 and logistic regression |
 | `performa_split_lain.py` | Runs the code of the `none` notebook with another split seed, up to the test evaluation |
+| `contoh_nasabah.py` | Selects two example customers by a fixed rule and counts how many different sets of four reasons a customer receives |
+| `tanpa_sex_marriage.py` | Repeats the retraining without `SEX` and `MARRIAGE` and compares it with the full models |
 
 ## Where the numbers in the paper come from
 
 | In the paper | File |
 |---|---|
-| Table V, test performance on split 42 | `reports/none/test_metrics.csv`, `reports/none/test_pairwise_vs_lr.csv` |
+| Table IV, test performance on split 42 | `reports/none/test_metrics.csv`, `reports/none/test_pairwise_vs_lr.csv` |
 | Test performance on five splits | `tabel/performa_lima_split.csv` |
-| Table VI, column "Attribution" | `tabel/alasan_per_split.csv` (split 42, column `W`) |
-| Table VI, permutation importance (PFI) columns | `tabel/pfi.csv` |
+| Table V, column "Attribution" | `tabel/alasan_per_split.csv` (split 42, column `W`) |
+| Table V, permutation importance (PFI) columns | `tabel/pfi.csv` |
 | Random grouping baseline | `tabel/kelompok_acak.csv` |
-| Table VII | `tabel/alasan_per_split.csv` |
+| Table VI | `tabel/alasan_per_split.csv` |
+| Table VII, two example customers | `tabel/contoh_nasabah.csv` |
+| Number of different sets of four reasons | `tabel/ragam_alasan.csv` |
 | Table VIII, both levels with the same measures | `tabel/dua_tingkat.csv` |
 | Reasons mapped to the five feature groups | `tabel/alasan_kelompok_acak.csv` |
 | Near-ties, share of `PAY_0`, additivity | `tabel/pemeriksaan_model.csv` |
@@ -58,6 +68,8 @@ committed. `performa_split_lain.py` repeats the tuning for every split and is sl
 | EBM with 14 outer bags | `tabel/cek_ebm.csv` |
 | Additive attributions versus SHAP | `tabel/cek_atribusi.csv` |
 | Class weighting and SMOTE | `reports/class_weight/`, `reports/smote/`, compared with `reports/none/` |
+| Sex and marital status as reasons | `tabel/alasan_demografi.csv` |
+| Models without sex and marital status | `tabel/tanpa_sex_marriage.csv` |
 
 `performa_lima_split.csv` was copied from the group's notes of the run on 27 November 2026, rounded to three
 decimals. The raw files of splits 43 to 46 from that run are not in this repository.
@@ -84,6 +96,12 @@ decimals. The raw files of splits 43 to 46 from that run are not in this reposit
 | `W_baru_10x3596` | W of PFI with 10 repeats on all 3,596 reference observations |
 | `W_model_tetap_2x1500` | W of PFI with the model held fixed, so only the permutations change |
 | `identik_jarak_sepertiga_bawah`, `identik_jarak_sepertiga_atas` | Identical reasons for customers in the lowest and highest third of the gap between the fourth and fifth attribution |
+
+In `tanpa_sex_marriage.csv`, `versi` is `lengkap` (all 23 predictors) or `tanpa` (without `SEX` and `MARRIAGE`), and
+`auc_ref` is the mean ROC-AUC on the 1,500 reference observations. In `alasan_demografi.csv`, the columns `SEX`,
+`MARRIAGE`, and `AGE` give the share of flagged customers with that predictor among the four reasons. In
+`contoh_nasabah.csv`, `latih_ulang` is the number of the 30 models that give the predictor as one of the four reasons.
+In `ragam_alasan.csv`, `himpunan_median` is the median number of different sets of four reasons per customer.
 
 Model codes: `lr` logistic regression (L2), `lr_l1` logistic regression (L1), `rf` random forest, `xgb` XGBoost,
 `xgb1` depth-one XGBoost, `ebm` explainable boosting machine without interactions, `mlp` multilayer perceptron.

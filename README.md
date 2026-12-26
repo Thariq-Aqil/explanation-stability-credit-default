@@ -26,7 +26,7 @@ on the same retrained models.
 |---|---|
 | `default of credit card clients.xls` | Raw UCI data (30,000 rows, header on the second row) |
 | `analysis/` | Scripts, tables, and the figure for the stability of global and individual explanations; see [`analysis/README.md`](analysis/README.md) for the source of each number in the paper |
-| `stabilitas_penjelasan_kelompok4_none.ipynb` | Main scenario: tuning, test performance (its output also shows the ROC-AUC confidence intervals of Table V), first stability analysis, no imbalance handling |
+| `stabilitas_penjelasan_kelompok4_none.ipynb` | Main scenario: tuning, test performance (its output also shows the ROC-AUC confidence intervals of Table IV), first stability analysis, no imbalance handling |
 | `stabilitas_penjelasan_kelompok4_class_weight.ipynb` | Sensitivity: class weighting (one split) |
 | `stabilitas_penjelasan_kelompok4_smote.ipynb` | Sensitivity: SMOTE inside folds/bootstrap samples (one split) |
 | `reports/` | Selected result tables and figures of the three notebooks; see [`reports/README.md`](reports/README.md) for their provenance and limitations |
@@ -77,10 +77,12 @@ reasons" compares the four attributions that raise the risk most, for customers 
 - Test ROC-AUC ranges from 0.757 (logistic regression) to 0.776 (XGBoost) on the primary split.
 - A high Kendall's W can hide changes in the leading predictors. Global W is 0.74 to 0.92, but the four leading predictors are identical in only 7% to 30% of model pairs.
 - Only 18% to 31% of the customers flagged by both models receive the same four reasons.
+- Customers flagged by all 30 retrained versions of a model receive a median of 7 to 12 different sets of four reasons.
 - With the same measures, individual explanations are not consistently less stable than global explanations. W is clearly higher at the global level only for Random Forest, EBM, and XGBoost.
 - Averaging ten retrained models raises the share of identical reasons to 55% to 71% on the primary split, without lowering ROC-AUC on the reference set.
 - Permutation importance looks far less stable with 2 repeats on 1,500 observations (W 0.42 to 0.69) than with 10 repeats on all 3,596 reference observations (W 0.70 to 0.79).
 - Grouping the 23 variables raises W, but random groups of the same sizes raise it by a similar amount. The gain is therefore not evidence that the real groups are more stable.
+- Without `SEX` and `MARRIAGE`, the results are similar: global W is 0.74 to 0.90, and 18% to 31% of jointly flagged customers receive the same four reasons.
 - Class weighting and SMOTE were run on one split only, for global rankings.
 
 ## Data source
