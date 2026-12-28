@@ -99,6 +99,6 @@ Group 4, Supervised Machine Learning, ITS:
 1. Muhammad Razan Thariq Aqil
 2. Agata Corinna Aulia Widyawati
 3. Muhammad Kafanal Kafi
-4. Bassa Baskara Desno Gabrihi
+4. Bassa Bhaskara Desno Gabrihi
 5. Naomy Athaya Jovany
 6. Shafira Fajriyatul Hasanah
