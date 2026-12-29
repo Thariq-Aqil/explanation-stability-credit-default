@@ -8,7 +8,8 @@ Code comments and column names are in Indonesian, like the notebooks. The column
 
 ## How to run
 
-Run from any folder, after `pip install -r requirements.txt`. The scripts read
+`python run_all.py` in the repository root runs everything below in this order, except `performa_split_lain.py`. The
+separate commands also work from any folder, after `pip install -r requirements.txt`. The scripts read
 `default of credit card clients.xls` from the repository root.
 
 ```bash
@@ -109,5 +110,5 @@ Model codes: `lr` logistic regression (L2), `lr_l1` logistic regression (L1), `r
 ## Versions
 
 Python 3.13, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, scikit-learn 1.9.1, shap 0.54.1, interpret 0.7.8,
-xgboost 3.5.0, matplotlib 3.11.2. The performance run on splits 43 to 46 used xgboost 3.4.1.
-Results may differ slightly with other versions.
+xgboost 3.5.0, matplotlib 3.11.2, the same versions as in `requirements.txt`. The performance run on splits 43 to 46
+used xgboost 3.4.1. Results may differ slightly with other versions.

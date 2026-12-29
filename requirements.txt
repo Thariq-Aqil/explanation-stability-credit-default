@@ -1,16 +1,15 @@
-# Used by the notebooks stabilitas_penjelasan_kelompok4_*.ipynb and the scripts in analysis/
-# Python 3.10 or newer. The library versions of the notebook runs were not recorded; those of the
-# scripts are listed in analysis/README.md. The lower bound below is the minimum the code needs.
-numpy
-pandas
-scipy
-scikit-learn>=1.2
-shap>=0.45
-interpret
-xgboost
-imbalanced-learn
-matplotlib
+# Used by the notebooks stabilitas_penjelasan_kelompok4_*.ipynb and the scripts in analysis/.
+# Python 3.12 or 3.13. The versions are fixed so that a rerun gives the numbers in the report.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+shap==0.54.1
+interpret==0.7.8
+xgboost==3.5.0
+imbalanced-learn==0.14.2
+matplotlib==3.11.2
+xlrd==2.0.2
+openpyxl==3.1.5
 tqdm
-xlrd
-openpyxl
 jupyter

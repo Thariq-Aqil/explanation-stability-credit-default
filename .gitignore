@@ -1,0 +1,8 @@
+# Saved retrainings and other files that the code creates again
+analysis/hasil/
+analysis/hasil_tanpa/
+analysis/hasil_ebm_bags/
+reports/none_seed*/
+*.pkl
+__pycache__/
+.ipynb_checkpoints/
